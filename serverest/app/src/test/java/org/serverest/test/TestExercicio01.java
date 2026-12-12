@@ -19,7 +19,7 @@ public class TestExercicio01 {
     }
 
     @Test
-    public void validarExercicio02() {
+    public void validarExercicio01() {
         //A - Listar usuarios
         Usuario.listar(HttpStatus.SC_OK, ambiente);
 
