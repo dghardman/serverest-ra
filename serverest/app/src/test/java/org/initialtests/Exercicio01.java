@@ -1,10 +1,10 @@
 package org.initialtests;
 
+import org.apache.hc.core5.http.HttpStatus;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import com.github.javafaker.Faker;
 import io.restassured.http.ContentType;
-import org.apache.http.HttpStatus;
 import static io.restassured.RestAssured.*;
 import static org.hamcrest.CoreMatchers.is;
 

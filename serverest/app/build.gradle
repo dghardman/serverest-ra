@@ -23,7 +23,11 @@ dependencies {
     implementation libs.guava
 
     // REST Assured
-    testImplementation 'io.rest-assured:rest-assured:6.0.1'
+    testImplementation 'io.rest-assured:rest-assured:7.0.0'
+    testImplementation 'io.rest-assured:json-path-gpath:7.0.0'
+
+    // HTTP Components
+    implementation 'org.apache.httpcomponents.client5:httpclient5:5.6.5'
 
     // Java Faker
     implementation 'com.github.javafaker:javafaker:1.0.2'

@@ -1,6 +1,6 @@
 package org.serverest.test;
 
-import org.apache.http.HttpStatus;
+import org.apache.hc.core5.http.HttpStatus;
 import org.junit.Before;
 import org.junit.Test;
 import org.serverest.controller.Usuario;
@@ -13,7 +13,6 @@ import org.serverest.util.Mensagem;
 public class TestUsuario {
     private String ambiente;
     private Integer idLength = 16;
-    private String userPassword = "teste";
     private String adminUser = "true";
 
     @Before
@@ -29,7 +28,7 @@ public class TestUsuario {
 
     @Test
     public void validarCadastro() {
-        UsuarioDTO admin = UsuarioFactory.criar(userPassword, adminUser);
+        UsuarioDTO admin = UsuarioFactory.criar(adminUser);
 
         //Validar cadastro com sucesso
         Usuario.cadastrar(admin, HttpStatus.SC_CREATED, Mensagem.cadastroSucesso, ambiente);
@@ -40,7 +39,7 @@ public class TestUsuario {
 
     @Test
     public void validarExclusao() {
-        UsuarioDTO admin = UsuarioFactory.criar(userPassword, adminUser);
+        UsuarioDTO admin = UsuarioFactory.criar(adminUser);
         Usuario.cadastrar(admin, HttpStatus.SC_CREATED, Mensagem.cadastroSucesso, ambiente);
 
         //Validar exclusao de usuario existente
@@ -52,8 +51,8 @@ public class TestUsuario {
 
     @Test
     public void validarEdicao() {
-        UsuarioDTO admin = UsuarioFactory.criar(userPassword, adminUser);
-        UsuarioDTO admin2 = UsuarioFactory.criar(userPassword, adminUser);
+        UsuarioDTO admin = UsuarioFactory.criar(adminUser);
+        UsuarioDTO admin2 = UsuarioFactory.criar(adminUser);
         Usuario.cadastrar(admin, HttpStatus.SC_CREATED, Mensagem.cadastroSucesso, ambiente);
 
         //Validar edicao de usuario existente
@@ -70,7 +69,7 @@ public class TestUsuario {
 
     @Test
     public void validarBuscarPorId() {
-        UsuarioDTO admin = UsuarioFactory.criar(userPassword, adminUser);
+        UsuarioDTO admin = UsuarioFactory.criar(adminUser);
         Usuario.cadastrar(admin, HttpStatus.SC_CREATED, Mensagem.cadastroSucesso, ambiente);
 
         //Validar busca de usuario por id

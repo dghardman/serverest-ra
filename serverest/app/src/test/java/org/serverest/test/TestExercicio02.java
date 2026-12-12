@@ -1,5 +1,6 @@
 package org.serverest.test;
 
+import org.apache.hc.core5.http.HttpStatus;
 import org.serverest.controller.Carrinho;
 import org.serverest.model.UsuarioDTO;
 import org.serverest.model.ProdutoDTO;
@@ -7,15 +8,13 @@ import org.serverest.factory.UsuarioFactory;
 import org.serverest.factory.ProdutoFactory;
 import org.serverest.controller.Usuario;
 import org.serverest.controller.Produto;
-import org.apache.http.HttpStatus;
 import org.junit.Before;
 import org.junit.Test;
 import org.serverest.util.Ambiente;
 import org.serverest.util.Mensagem;
 
-public class TestValidarEstoque {
+public class TestExercicio02 {
     private String ambiente;
-    private String userPassword = "teste";
     private String adminUser = "true";
     private Integer productPrice = 10;
     private Integer productInitialAmount = 100;
@@ -27,9 +26,9 @@ public class TestValidarEstoque {
     }
 
     @Test
-    public void validarEstoque() {
+    public void validarExercicio02() {
         //Criando usuario
-        UsuarioDTO admin = UsuarioFactory.criar(userPassword, adminUser);
+        UsuarioDTO admin = UsuarioFactory.criar(adminUser);
         Usuario.cadastrar(admin, HttpStatus.SC_CREATED, Mensagem.cadastroSucesso, ambiente);
 
         //Autenticando usuario
